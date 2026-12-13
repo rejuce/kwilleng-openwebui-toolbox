@@ -6,12 +6,8 @@
 	path = skills/solidcraft-openwebui-skill
 	url = https://github.com/rejuce/solidcraft-openwebui-skill.git
 	branch = master
-[submodule "skills/daily-report-to-html-skill"]
-	path = skills/daily-report-to-html-skill
-	url = https://github.com/rejuce/daily-report-to-html-skill.git
-	branch = main
-[submodule "tools/germany-jobsearch-openwebui-toolbox"]
-	path = tools/germany-jobsearch-openwebui-toolbox
+[submodule "skills/germany-jobsearch-openwebui-toolbox"]
+	path = skills/germany-jobsearch-openwebui-toolbox
 	url = https://github.com/rejuce/germany-jobsearch-openwebui-toolbox.git
 	branch = main
 [submodule "tools/transitous-openwebui-tool"]
