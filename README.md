@@ -1,0 +1,201 @@
+# kwilleng-openwebui-toolbox
+
+A curated meta-repository of [Open WebUI](https://openwebui.com) extensions by
+**Juergen Kratochwill** — the skills that steer a model through structured
+workflows, and the tools that give it real capabilities.
+
+Every extension lives here as a **Git submodule pinned to an exact commit**, so
+the whole toolbox is reproducible: the same checkout always builds the same
+set of extensions.
+
+![kwilleng-openwebui-toolbox showcase](docs/assets/img/showcase-full.png)
+
+*Full showcase sheet — [hero](docs/assets/img/hero.png) ·
+[skills](docs/assets/img/skills.png) · [tools](docs/assets/img/tools.png)*
+
+---
+
+## Layout
+
+```
+kwilleng-openwebui-toolbox/
+├── skills/                          prompt-driven SKILL.md packages
+│   ├── ldr-openwebui-skill/
+│   ├── solidcraft-openwebui-skill/
+│   └── daily-report-to-html-skill/
+├── tools/                           function-calling Python modules
+│   ├── germany-jobsearch-openwebui-toolbox/
+│   ├── transitous-openwebui-tool/
+│   └── MDToGotenbergPDF/
+└── docs/assets/                     showcase cards (HTML source + PNG renders)
+```
+
+The split follows how Open WebUI consumes each one:
+
+| | **Skills** | **Tools** |
+|---|---|---|
+| Contract | `SKILL.md` instructions the model reads | `Tools` class + `Valves` settings |
+| Execution | Model drives bundled Python helpers over several steps | Single function call, results returned directly |
+| Registration | Skill folder in Open WebUI | Tool module in Open WebUI |
+
+---
+
+## Skills
+
+Prompt-driven packages. The model reads `SKILL.md` and follows it, calling the
+bundled Python helpers to complete a multi-step job.
+
+### [Local Deep Research](skills/ldr-openwebui-skill)
+
+![Local Deep Research skill card](docs/assets/img/skills.png)
+
+Wraps a running **Local Deep Research** server: launch research runs, stream
+progress, validate reports, and persist sessions across conversations.
+
+* `skills/ldr-openwebui-skill` — 10 files, 3 Python modules
+* Skill contract: `skill/SKILL.md`; tests in `tests/test_ldr_tools.py`
+* Exposes `tools/ldr_client.py` and `tools/ldr_tools.py`
+* Upstream: <https://github.com/rejuce/ldr-openwebui-skill> (branch `master`)
+
+### [SolidCraft MCP](skills/solidcraft-openwebui-skill)
+
+Drives the **SolidCraft** CAD/CAM desktop app over its MCP stdio server: build
+parametric models, then render isometric, top and front views.
+
+* `skills/solidcraft-openwebui-skill` — 10 files, 2 Python modules
+* Skill contract: `skill/SKILL.md`
+* Exposes `tools/mcp_driver.py` and `tools/render_views.py`
+* Upstream: <https://github.com/rejuce/solidcraft-openwebui-skill> (branch `master`)
+
+### [Daily Report to HTML](skills/daily-report-to-html-skill)
+
+Renders a **self-contained glassmorphism HTML report** from a compact JSON spec —
+events, metrics, icons and cards collapsed into one portable file.
+
+* `skills/daily-report-to-html-skill` — 10 files, 2 Python modules
+* Skill contract: `SKILL.md`; example output in `example_report.html`
+* Renderer: `daily_report_render.py`, runnable reference `build_report_example.py`
+* Upstream: <https://github.com/rejuce/daily-report-to-html-skill> (branch `main`)
+
+---
+
+## Tools
+
+Function-calling Python modules with a `Tools` class and `Valves` settings —
+registered in Open WebUI and called directly by the model.
+
+### [Germany Job Search](tools/germany-jobsearch-openwebui-toolbox)
+
+![Germany Job Search tool card](docs/assets/img/tools.png)
+
+One unified CLI over **three German job boards** — Arbeitsagentur, Arbeitnow and
+Indeed — with search, detail fetch, and three-sentence abstracts per posting.
+
+* `tools/germany-jobsearch-openwebui-toolbox` — 10 files, 5 Python modules
+* CLI: `cli.py`; sources under `sources/`
+* Upstream: <https://github.com/rejuce/germany-jobsearch-openwebui-toolbox> (branch `main`)
+
+### [Transitous Routing](tools/transitous-openwebui-tool)
+
+Plans public transport journeys from real timetables via
+[Transitous](https://transitous.org) / [MOTIS](https://github.com/Motion-Project/motis):
+geocode places, resolve stops, then plan trips with transfers and alternatives.
+
+* `tools/transitous-openwebui-tool` — 3 files, 1 Python module
+* Tools: `plan_trip`, `geocode_place`
+* Upstream: <https://github.com/rejuce/transitous-openwebui-tool> (branch `main`)
+
+### [Markdown → PDF](tools/MDToGotenbergPDF)
+
+Converts markdown into GitHub-style PDFs through a self-hosted
+[Gotenberg](https://github.com/gotenberg/gotenberg) service, with native Mermaid
+diagrams and real file-storage download links.
+
+* `tools/MDToGotenbergPDF` — 3 files, 1 Python module
+* Upstream: <https://github.com/rejuce/MDToGotenbergPDF> (branch `main`)
+
+---
+
+## Getting started
+
+```bash
+git clone --recurse-submodules https://github.com/rejuce/kwilleng-openwebui-toolbox.git
+cd kwilleng-openwebui-toolbox
+```
+
+Already cloned without `--recurse-submodules`? Pull the pinned commits with:
+
+```bash
+git submodule update --init --recursive
+```
+
+Each subdirectory is independently versioned. To move an extension to a newer
+commit, update it in place and record the new pin:
+
+```bash
+git -C skills/ldr-openwebui-skill pull --ff-only
+git add skills/ldr-openwebui-skill
+git commit -m "chore: bump ldr-openwebui-skill"
+```
+
+To update every submodule to the tip of its tracked branch:
+
+```bash
+git submodule update --remote --merge
+```
+
+---
+
+## Regenerating the showcase cards
+
+The cards are generated from HTML with headless Chromium, so they stay
+version-controlled and reviewable as source:
+
+```bash
+python3 docs/assets/render_cards.py
+```
+
+This rewrites `docs/assets/img/*.png` from `docs/assets/cards.html`.
+
+| File | Contents |
+|---|---|
+| `docs/assets/img/hero.png` | Title banner with the toolbox statistics |
+| `docs/assets/img/skills.png` | The three skill cards |
+| `docs/assets/img/tools.png` | The three tool cards |
+| `docs/assets/img/foot.png` | Footer strip |
+| `docs/assets/img/showcase-full.png` | All blocks combined |
+
+The palette is taken from the project site
+(<https://portfolio.kwilleng.de/css/styles.css>): accent green `#2ecc71`,
+deep navy `#2c3e50` / `#1a2530`, and cyan `#0dcaf0`.
+
+> The renderer needs Chromium (`chromium`, `chromium-browser`, or
+> `google-chrome`) on `PATH` and Pillow for the crop step.
+
+---
+
+## Extensions at a glance
+
+| Extension | Kind | Path | Pinned commit |
+|---|---|---|---|
+| Local Deep Research | Skill | `skills/ldr-openwebui-skill` | `26a01bc` |
+| SolidCraft MCP | Skill | `skills/solidcraft-openwebui-skill` | `5de8b45` |
+| Daily Report to HTML | Skill | `skills/daily-report-to-html-skill` | `dd09d7e` |
+| Germany Job Search | Tool | `tools/germany-jobsearch-openwebui-toolbox` | `c0a0329` |
+| Transitous Routing | Tool | `tools/transitous-openwebui-tool` | `cdf610b` |
+| Markdown → PDF | Tool | `tools/MDToGotenbergPDF` | `537750e` |
+
+---
+
+## Related
+
+* [portfolio](https://github.com/rejuce/portfolio) — the personal site this
+  palette comes from
+* [ki-lernhilfe](https://github.com/rejuce/ki-lernhilfe) — printable German
+  school worksheet generator
+
+---
+
+<p align="center"><sub>Copyright © Juergen Kratochwill ·
+<a href="https://portfolio.kwilleng.de">portfolio.kwilleng.de</a> ·
+<a href="https://github.com/rejuce">github.com/rejuce</a></sub></p>

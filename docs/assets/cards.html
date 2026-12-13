@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!--
+  Showcase card source for kwilleng-openwebui-toolbox.
+  Palette taken from https://portfolio.kwilleng.de/css/styles.css :root
+    --bs-primary  #2ecc71   (accent green)
+    --bs-secondary #2c3e50  (deep navy)
+    --bs-info     #0dcaf0   (cyan)
+    --bs-dark     #212529
+    font: Lato, fallback to DejaVu Sans (render host has no Lato)
+  Rendered by render_cards.py -> docs/assets/img/<id>.png
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --green:#2ecc71; --green-deep:#10715e; --navy:#2c3e50; --navy-deep:#1a2530;
+    --cyan:#0dcaf0; --ink:#212529; --muted:#6c757d; --line:#dee2e6; --paper:#f8f9fa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Lato","DejaVu Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--paper); color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  /* ---------- hero ---------- */
+  .hero{
+    width:1600px; padding:74px 90px 66px;
+    background:
+      radial-gradient(1200px 420px at 12% -10%, rgba(46,204,113,.28), transparent 60%),
+      radial-gradient(900px 380px at 88% 0%, rgba(13,202,240,.18), transparent 62%),
+      linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 58%, #34495e 100%);
+    color:#fff; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:auto 0 0 0; height:5px;
+    background:linear-gradient(90deg,var(--green) 0%,var(--cyan) 55%,transparent 100%);
+  }
+  .kicker{
+    display:inline-block; font-size:15px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--green); font-weight:700; margin-bottom:20px;
+  }
+  .hero h1{font-size:62px; line-height:1.06; font-weight:900; letter-spacing:-.02em}
+  .hero h1 .accent{color:var(--green)}
+  .hero p{margin-top:22px; font-size:23px; line-height:1.5; color:#dbe4ea; max-width:1120px}
+  .stats{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap}
+  .stat{
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.16);
+    border-radius:14px; padding:16px 24px; min-width:150px;
+  }
+  .stat b{display:block; font-size:34px; font-weight:900; color:var(--green); line-height:1}
+  .stat span{display:block; margin-top:7px; font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:#aebec9}
+
+  /* ---------- section ---------- */
+  .section{width:1600px; padding:56px 90px 12px}
+  .section h2{
+    font-size:34px; font-weight:900; letter-spacing:-.01em; color:var(--navy);
+    display:flex; align-items:center; gap:16px;
+  }
+  .section h2 .dot{width:14px;height:14px;border-radius:50%;background:var(--green)}
+  .section .sub{margin:12px 0 34px; font-size:19px; color:var(--muted); max-width:1180px; line-height:1.5}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px}
+
+  /* ---------- card ---------- */
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:18px;
+    padding:30px 30px 26px; position:relative; overflow:hidden;
+    box-shadow:0 10px 26px rgba(44,62,80,.09);
+    display:flex; flex-direction:column; min-height:352px;
+  }
+  .card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:6px;
+    background:linear-gradient(90deg,var(--green),var(--cyan));
+  }
+  .card.tool::before{background:linear-gradient(90deg,var(--cyan),var(--navy))}
+  .badge{
+    align-self:flex-start; font-size:12.5px; font-weight:800; letter-spacing:.14em;
+    text-transform:uppercase; padding:6px 13px; border-radius:999px; margin-bottom:18px;
+    background:rgba(46,204,113,.14); color:var(--green-deep); border:1px solid rgba(46,204,113,.35);
+  }
+  .card.tool .badge{background:rgba(13,202,240,.14); color:#087990; border-color:rgba(13,202,240,.38)}
+  .card h3{font-size:26px; font-weight:900; color:var(--navy); letter-spacing:-.01em; line-height:1.18}
+  .card .repo{margin-top:9px; font-size:14.5px; color:var(--muted); font-family:"DejaVu Sans Mono",monospace}
+  .card p{margin-top:16px; font-size:16.5px; line-height:1.55; color:#495057; flex:1}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .chip{
+    font-size:13px; padding:5px 11px; border-radius:8px;
+    background:var(--paper); border:1px solid var(--line); color:var(--navy); font-weight:600;
+  }
+  .card .foot{
+    margin-top:20px; padding-top:16px; border-top:1px solid #eef1f3;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:14px; color:var(--muted);
+  }
+  .card .foot .path{font-family:"DejaVu Sans Mono",monospace; color:var(--green-deep); font-weight:700}
+  .card.tool .foot .path{color:#087990}
+
+  /* ---------- footer ---------- */
+  .foot-bar{
+    width:1600px; margin-top:44px; padding:34px 90px 40px;
+    background:var(--navy-deep); color:#aebec9; font-size:16px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .foot-bar .brand{color:#fff; font-weight:900; font-size:19px}
+  .foot-bar .brand em{color:var(--green); font-style:normal}
+</style>
+</head>
+<body>
+
+<div class="hero" id="hero">
+  <div class="kicker">Open WebUI Extensions</div>
+  <h1>kwilleng-<span class="accent">openwebui-toolbox</span></h1>
+  <p>A curated meta-repository of Open WebUI extensions — skills that steer the model through
+     structured workflows, and tools that give it real capabilities. Each extension is pinned as a
+     Git submodule, so the whole toolbox stays reproducible.</p>
+  <div class="stats">
+    <div class="stat"><b>6</b><span>Extensions</span></div>
+    <div class="stat"><b>3</b><span>Skills</span></div>
+    <div class="stat"><b>3</b><span>Tools</span></div>
+    <div class="stat"><b>2</b><span>Domains</span></div>
+  </div>
+</div>
+
+<div class="section" id="skills">
+  <h2><span class="dot"></span>Skills</h2>
+  <div class="sub">Prompt-driven packages with a <b>SKILL.md</b> contract. The model reads the instructions
+    and drives the bundled Python helpers to complete a multi-step job.</div>
+  <div class="grid">
+
+    <div class="card">
+      <div class="badge">Skill</div>
+      <h3>Local Deep Research</h3>
+      <div class="repo">ldr-openwebui-skill</div>
+      <p>Wraps a running Local Deep Research server: launch research runs, stream progress, validate
+         reports and persist sessions across conversations.</p>
+      <div class="chips"><span class="chip">Research</span><span class="chip">Async runs</span><span class="chip">Sessions</span></div>
+      <div class="foot"><span class="path">skills/ldr-openwebui-skill</span><span>11 files</span></div>
+    </div>
+
+    <div class="card">
+      <div class="badge">Skill</div>
+      <h3>SolidCraft MCP</h3>
+      <div class="repo">solidcraft-openwebui-skill</div>
+      <p>Drives the SolidCraft CAD/CAM desktop app over its MCP stdio server: build parametric models
+         and render isometric, top and front views.</p>
+      <div class="chips"><span class="chip">CAD/CAM</span><span class="chip">MCP</span><span class="chip">3D renders</span></div>
+      <div class="foot"><span class="path">skills/solidcraft-openwebui-skill</span><span>11 files</span></div>
+    </div>
+
+    <div class="card">
+      <div class="badge">Skill</div>
+      <h3>Daily Report to HTML</h3>
+      <div class="repo">daily-report-to-html-skill</div>
+      <p>Renders a self-contained glassmorphism HTML report from a compact JSON spec — events,
+         metrics, icons and cards in one portable file.</p>
+      <div class="chips"><span class="chip">HTML</span><span class="chip">Glassmorphism</span><span class="chip">JSON spec</span></div>
+      <div class="foot"><span class="path">skills/daily-report-to-html-skill</span><span>11 files</span></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section" id="tools">
+  <h2><span class="dot"></span>Tools</h2>
+  <div class="sub">Function-calling Python modules with a <b>Tools</b> class and <b>Valves</b> settings —
+    registered in Open WebUI and callable directly by the model.</div>
+  <div class="grid">
+
+    <div class="card tool">
+      <div class="badge">Tool</div>
+      <h3>Germany Job Search</h3>
+      <div class="repo">germany-jobsearch-openwebui-toolbox</div>
+      <p>One unified CLI over three German job boards — Arbeitsagentur, Arbeitnow and Indeed — with
+         search, detail fetch and three-sentence abstracts.</p>
+      <div class="chips"><span class="chip">3 sources</span><span class="chip">CLI</span><span class="chip">Abstracts</span></div>
+      <div class="foot"><span class="path">tools/germany-jobsearch-openwebui-toolbox</span><span>10 files</span></div>
+    </div>
+
+    <div class="card tool">
+      <div class="badge">Tool</div>
+      <h3>Transitous Routing</h3>
+      <div class="repo">transitous-openwebui-tool</div>
+      <p>Plans public transport journeys from real timetables via Transitous/MOTIS: geocode places,
+         resolve stops, then plan trips with transfers and alternatives.</p>
+      <div class="chips"><span class="chip">Timetables</span><span class="chip">Journey planner</span><span class="chip">Open data</span></div>
+      <div class="foot"><span class="path">tools/transitous-openwebui-tool</span><span>4 files</span></div>
+    </div>
+
+    <div class="card tool">
+      <div class="badge">Tool</div>
+      <h3>Markdown → PDF</h3>
+      <div class="repo">MDToGotenbergPDF</div>
+      <p>Converts markdown into GitHub-style PDFs through a self-hosted Gotenberg service, with native
+         Mermaid diagrams and real file-storage download links.</p>
+      <div class="chips"><span class="chip">Gotenberg</span><span class="chip">Mermaid</span><span class="chip">PDF</span></div>
+      <div class="foot"><span class="path">tools/MDToGotenbergPDF</span><span>4 files</span></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="foot-bar" id="foot">
+  <div class="brand">Juergen <em>Kratochwill</em> · kwilleng</div>
+  <div>portfolio.kwilleng.de &nbsp;·&nbsp; github.com/rejuce</div>
+</div>
+
+</body>
+</html>

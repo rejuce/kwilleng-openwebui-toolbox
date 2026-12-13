@@ -1,0 +1,24 @@
+[submodule "skills/ldr-openwebui-skill"]
+	path = skills/ldr-openwebui-skill
+	url = https://github.com/rejuce/ldr-openwebui-skill.git
+	branch = master
+[submodule "skills/solidcraft-openwebui-skill"]
+	path = skills/solidcraft-openwebui-skill
+	url = https://github.com/rejuce/solidcraft-openwebui-skill.git
+	branch = master
+[submodule "skills/daily-report-to-html-skill"]
+	path = skills/daily-report-to-html-skill
+	url = https://github.com/rejuce/daily-report-to-html-skill.git
+	branch = main
+[submodule "tools/germany-jobsearch-openwebui-toolbox"]
+	path = tools/germany-jobsearch-openwebui-toolbox
+	url = https://github.com/rejuce/germany-jobsearch-openwebui-toolbox.git
+	branch = main
+[submodule "tools/transitous-openwebui-tool"]
+	path = tools/transitous-openwebui-tool
+	url = https://github.com/rejuce/transitous-openwebui-tool.git
+	branch = main
+[submodule "tools/MDToGotenbergPDF"]
+	path = tools/MDToGotenbergPDF
+	url = https://github.com/rejuce/MDToGotenbergPDF.git
+	branch = main
