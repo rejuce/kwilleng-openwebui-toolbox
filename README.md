@@ -181,7 +181,7 @@ deep navy `#2c3e50` / `#1a2530`, and cyan `#0dcaf0`.
 | Local Deep Research | Skill | `skills/ldr-openwebui-skill` | `26a01bc` |
 | SolidCraft MCP | Skill | `skills/solidcraft-openwebui-skill` | `5de8b45` |
 | Daily Report to HTML | Skill | `skills/daily-report-to-html-skill` | `dd09d7e` |
-| Germany Job Search | Tool | `tools/germany-jobsearch-openwebui-toolbox` | `c0a0329` |
+| Germany Job Search | Tool | `tools/germany-jobsearch-openwebui-toolbox` | `4d4edbc` |
 | Transitous Routing | Tool | `tools/transitous-openwebui-tool` | `cdf610b` |
 | Markdown → PDF | Tool | `tools/MDToGotenbergPDF` | `537750e` |
 
@@ -191,8 +191,6 @@ deep navy `#2c3e50` / `#1a2530`, and cyan `#0dcaf0`.
 
 * [portfolio](https://github.com/rejuce/portfolio) — the personal site this
   palette comes from
-* [ki-lernhilfe](https://github.com/rejuce/ki-lernhilfe) — printable German
-  school worksheet generator
 
 ---
 
