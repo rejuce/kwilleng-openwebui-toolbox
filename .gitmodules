@@ -18,3 +18,7 @@
 	path = tools/MDToGotenbergPDF
 	url = https://github.com/rejuce/MDToGotenbergPDF.git
 	branch = main
+[submodule "skills/kleinanzeigen-search"]
+	path = skills/kleinanzeigen-search
+	url = https://github.com/rejuce/kleinanzeigen-search.git
+	branch = master

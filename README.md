@@ -22,7 +22,8 @@ kwilleng-openwebui-toolbox/
 ├── skills/                          prompt-driven SKILL.md packages
 │   ├── ldr-openwebui-skill/
 │   ├── solidcraft-openwebui-skill/
-│   └── germany-jobsearch-openwebui-toolbox/
+│   ├── germany-jobsearch-openwebui-toolbox/
+│   └── kleinanzeigen-search/
 ├── tools/                           function-calling Python modules
 │   ├── transitous-openwebui-tool/
 │   └── MDToGotenbergPDF/
@@ -74,6 +75,18 @@ Indeed — with search, detail fetch, and three-sentence abstracts per posting.
 * `skills/germany-jobsearch-openwebui-toolbox` — 10 files, 5 Python modules
 * Skill contract: `SKILL.md`; CLI `cli.py`; sources under `sources/`
 * Upstream: <https://github.com/rejuce/germany-jobsearch-openwebui-toolbox> (branch `main`)
+
+### [Kleinanzeigen Search](skills/kleinanzeigen-search)
+
+Polite scraper + generic analysis toolkit for **kleinanzeigen.de** (German
+classifieds, formerly eBay-Kleinanzeigen): crawl any query, get price stats,
+top-N cheapest listings, charts and seller account age. Product-agnostic —
+domain-specific filtering (e.g. GPUs) lives in the prompt layer.
+
+* `skills/kleinanzeigen-search` — 11 files, 7 Python modules
+* Skill contract: `SKILL.md`; CLI `python3 -m kleinanzeigen` (search/analyze);
+  example domain extension `scripts/gpu_analysis.py`
+* Upstream: <https://github.com/rejuce/kleinanzeigen-search> (branch `master`)
 
 ---
 
@@ -170,6 +183,7 @@ deep navy `#2c3e50` / `#1a2530`, and cyan `#0dcaf0`.
 | Local Deep Research | Skill | `skills/ldr-openwebui-skill` | `26a01bc` |
 | SolidCraft MCP | Skill | `skills/solidcraft-openwebui-skill` | `5de8b45` |
 | Germany Job Search | Skill | `skills/germany-jobsearch-openwebui-toolbox` | `4d4edbc` |
+| Kleinanzeigen Search | Skill | `skills/kleinanzeigen-search` | `c88aa2c` |
 | Transitous Routing | Tool | `tools/transitous-openwebui-tool` | `cdf610b` |
 | Markdown → PDF | Tool | `tools/MDToGotenbergPDF` | `537750e` |
 
